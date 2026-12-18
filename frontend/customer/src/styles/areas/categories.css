@@ -1,48 +1,49 @@
 .category-nav { display: none; }
 @media (width > 900px) {
-  :is(.store-topbar, .checkout-header):has(.category-nav) { border-bottom: 0; }
-  .category-nav.store-container { --nav-bg: #141618; --nav-highlight: #a9f3e6; position: relative; isolation: isolate; display: flex; align-items: center; min-height: 2.875rem; color: #fff; }
-  .category-nav::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--nav-bg); box-shadow: 0 0 0 100vmax var(--nav-bg); clip-path: inset(0 -100vmax); }
+  .category-band { background: #191919; }
+  .category-nav.store-container { border-radius: var(--ui-radius); background: #191919; --nav-hover: #2a2a2a; position: relative; isolation: isolate; display: flex; align-items: stretch; color: #fff; }
 }
 .category-nav ul { margin: 0; padding: 0; list-style: none; }
-.category-nav-rail { flex: 1; }
+.category-nav-rail { flex: 1; border-radius: var(--ui-radius) 0 0 var(--ui-radius); overflow: hidden; }
+.category-nav-rail:last-child { border-radius: inherit; }
 .category-nav .rail-list { gap: 0; width: max-content; white-space: nowrap; }
 .category-nav .rail-viewport { scroll-snap-type: none; }
-.category-nav .rail-button { width: 2.75rem; min-height: 2.75rem; height: 100%; border: 0; border-radius: 0; background: #25282b; color: #fff; }
-.category-nav .rail-button:hover, .category-nav .rail-button:focus-visible { opacity: 1; background: #34393d; color: var(--nav-highlight); }
-.category-nav .rail-button svg { width: 1.25rem; height: 1.25rem; }
-/* Where the list goes on past a button, its words fade and blur out beside the button, not cut off. */
-.category-nav-rail::before, .category-nav-rail::after { content: ''; position: absolute; z-index: 1; top: 0; bottom: 0; width: 3.5rem; pointer-events: none; opacity: 0; transition: opacity 220ms ease; backdrop-filter: blur(3px); }
-.category-nav-rail::before { left: 2.75rem; background: linear-gradient(to right, var(--nav-bg, #141618) 15%, transparent); mask-image: linear-gradient(to right, #000 35%, transparent); }
-.category-nav-rail::after { right: 2.75rem; background: linear-gradient(to left, var(--nav-bg, #141618) 15%, transparent); mask-image: linear-gradient(to left, #000 35%, transparent); }
-.category-nav-rail[data-previous]::before, .category-nav-rail[data-next]::after { opacity: 1; }
+.category-nav .rail-button { width: 2.75rem; min-height: 2.75rem; height: 100%; border: 0; border-radius: 0; background: #191919; color: inherit; }
+.category-nav .rail-button:is(:hover, :focus-visible) { opacity: 1; background: #191919; color: #fab943; }
+.category-nav .rail-button:active:not(:disabled) { scale: 1; }
+.category-nav .rail-button svg { width: 1.25rem; height: 1.25rem; transition: scale var(--motion-fast) ease; }
+.category-nav .rail-button:active:not(:disabled) svg { scale: .9; }
 .category-nav .rail-previous { left: 0; }
 .category-nav .rail-next { right: 0; }
-.category-nav-link, .category-nav-more > button { display: flex; align-items: center; gap: .35rem; width: 100%; min-height: 2.75rem; padding: .45rem .75rem; }
+.category-nav .rail-button::before { content: ''; position: absolute; inset-block: 0; width: 3rem; pointer-events: none; }
+.category-nav .rail-previous::before { left: 100%; background: linear-gradient(to right, #191919, transparent); }
+.category-nav .rail-next::before { right: 100%; background: linear-gradient(to left, #191919, transparent); }
+.category-nav-link, .category-nav-more > button { display: flex; align-items: center; gap: .35rem; width: 100%; min-height: 2.875rem; padding: .45rem .75rem; }
 .category-nav-rail .category-nav-link span { max-width: 18rem; overflow: hidden; text-overflow: ellipsis; }
 .category-nav-link span + span { flex: none; font-variant-numeric: tabular-nums; }
 .category-nav-promo .bolt-icon, .category-nav-more svg { flex: none; width: 1rem; height: 1rem; }
-.category-nav-rail a:hover, .category-nav-more > button:hover, .category-nav-more > button[aria-expanded='true'] { color: var(--nav-highlight); }
-/* The words of the open one run from teal to lime, as the button of all categories does, and fade in when chosen. */
-.category-nav-rail a[aria-current='page'] { font-weight: 700; animation: category-selection 220ms ease-out; }
-.category-nav-rail a[aria-current='page'] span { background: linear-gradient(90deg, #1fcfbb 20%, #93d633 85%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-@keyframes category-selection {
-  from { opacity: .45; }
-  to { opacity: 1; }
+.category-nav-rail a[aria-current='page'] { font-weight: 700; }
+.category-nav-rail a:is(:hover, [aria-current='page']) > span { color: #fab943; }
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    .category-nav-rail a:is(:hover, [aria-current='page']) > span {
+      background-image: linear-gradient(110deg, #fab943, #fde09b 50%, #fab943);
+      background-clip: text;
+      color: transparent;
+    }
+  }
 }
 .category-nav :focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
-.category-nav-more { flex: none; border-inline-start: 1px solid rgb(255 255 255 / .24); }
-.store-topbar .category-nav-more { width: calc(2 * var(--store-action-width)); }
-/* The button of all categories is filled from teal to lime like the confirm button, with dark words. */
-.category-nav-more > button { padding-inline: 1rem; white-space: nowrap; background: linear-gradient(90deg, #1fcfbb 20%, #93d633 85%); color: var(--color-dark); font-weight: 700; }
-.category-nav-more > button:hover, .category-nav-more > button[aria-expanded='true'] { color: var(--color-dark); opacity: var(--hover-dim); }
-/* A band of light, slanted like a reflection, sweeps across the button, then rests. Pointing at the button or opening the
-   list changes nothing: it goes on as it was. It is cut at the button's edge. */
-.category-nav-more > button { position: relative; overflow: hidden; }
-.category-nav-more > button::after { content: ''; position: absolute; inset: -20% auto -20% 0; width: 40%; translate: -150% 0; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgb(255 255 255 / .55), transparent); pointer-events: none; animation: category-shine 4.5s ease-in-out 1.2s infinite; }
-@keyframes category-shine { 0% { translate: -150% 0; } 20%, 100% { translate: 400% 0; } }
-.store-topbar .category-nav-more > button { justify-content: center; padding-inline: .5rem; }
-.category-nav-panel { position: absolute; z-index: 6; inset: 100% 0 auto; max-height: min(30rem, calc(100dvh - 9rem)); display: grid; grid-template-columns: minmax(11rem, 20%) minmax(0, 1fr); align-items: start; gap: 1.25rem; padding: 1rem; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--color-hairline); border-radius: 0 0 var(--ui-radius) var(--ui-radius); box-shadow: 0 8px 24px rgb(0 0 0 / .16); background: #fff; color: var(--color-header-text); }
+.category-nav-more { display: flex; align-items: center; flex: none; width: calc(2 * var(--store-action-width)); padding: .25rem; }
+.category-nav-more > button { border-radius: 999px; min-height: 2.375rem; justify-content: center; padding-inline: .5rem; white-space: nowrap; position: relative; overflow: hidden; background: linear-gradient(90deg, #fab943, #fcd078); color: #212121; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .category-nav-more > button::after { content: ''; position: absolute; inset: -20% auto -20% 0; width: 40%; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .45), transparent); transform: skewX(-20deg); translate: -150% 0; animation: category-shine 4.5s ease-in-out 1s infinite; }
+}
+@keyframes category-shine {
+  0% { translate: -150% 0; }
+  22%, 100% { translate: 400% 0; }
+}
+.category-nav-panel { position: absolute; z-index: 6; inset: 100% 0 auto; max-height: min(30rem, calc(100dvh - 9rem)); display: grid; grid-template-columns: minmax(11rem, 20%) minmax(0, 1fr); align-items: start; gap: 1.25rem; padding: 1rem; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--color-hairline); border-radius: var(--ui-radius); box-shadow: 0 8px 24px rgb(0 0 0 / .16); background: #fff; color: var(--color-header-text); }
 .category-nav-more > button > svg { transition: rotate 180ms ease; }
 .category-nav-more > button[aria-expanded='true'] > svg { rotate: 180deg; }
 .category-nav-panel { transition: opacity 180ms ease, translate 180ms ease, display 180ms allow-discrete; }
@@ -56,20 +57,20 @@
 .category-panel-search input { width: 100%; min-width: 0; min-height: 2.25rem; }
 .category-panel-search input:focus { outline: none; }
 .category-panel-search { position: relative; }
-/* The same gradient frame the header search shows while typing, laid over the box so nothing grows. */
-.category-panel-search:focus-within::after { content: ''; position: absolute; inset: -1px; border: 2px solid transparent; border-radius: inherit; background: linear-gradient(90deg, #1fcfbb, #93d633) border-box; mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; }
+/* The same focus border the header search shows while typing, laid over the box so nothing grows. */
+.category-panel-search:focus-within::after { content: ''; position: absolute; inset: -1px; border: 2px solid transparent; border-radius: inherit; background: var(--color-brand-gradient) border-box; mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; }
 .category-panel-search svg { flex: none; }
 .category-panel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .625rem; }
 .category-panel-grid li { display: flex; min-width: 0; }
 .category-panel-grid .category-nav-link { gap: .5rem; min-height: 3.25rem; overflow-wrap: anywhere; border: 1px solid var(--color-hairline); border-radius: var(--ui-radius); }
 .category-panel-grid .category-nav-link span:first-child { flex: 1; }
 .category-panel-grid .category-nav-link span + span { font-size: var(--text-sm); }
-/* Each type is a dark card with white words and a softer count; the one under the pointer, and the open one, are filled
-   from teal to lime like the button of all categories. */
+/* Category cards are dark, with a light red tint for the current category. */
 .category-panel-grid .category-nav-link { border-color: var(--color-dark); background: var(--color-dark); color: #fff; }
 .category-panel-grid .category-nav-link span + span { color: rgb(255 255 255 / .7); }
-.category-panel-grid .category-nav-link:hover, .category-panel-grid .category-nav-link[aria-current='page'] { border-color: transparent; background: linear-gradient(90deg, #1fcfbb 20%, #93d633 85%); color: var(--color-dark); }
-.category-panel-grid .category-nav-link:hover span + span, .category-panel-grid .category-nav-link[aria-current='page'] span + span { color: var(--color-dark); }
+.category-panel-grid .category-nav-link[aria-current='page'] { border-color: var(--color-brand-border); background: var(--color-tint-gradient); color: var(--color-action); }
+.category-panel-grid .category-nav-link:hover { border-color: var(--color-brand); background: var(--color-brand-gradient); color: #fff; }
+.category-panel-grid .category-nav-link:hover span + span, .category-panel-grid .category-nav-link[aria-current='page'] span + span { color: inherit; }
 .category-panel-empty { padding: .75rem; }
 
 /* The mobile button opens the category drawer from the left. */
@@ -90,18 +91,32 @@ html:has(.category-drawer[open]:not(.is-closing)) { overflow: hidden; }
 .category-drawer-close svg { width: 1.5rem; height: 1.5rem; }
 .category-drawer :is(.category-drawer-tabs button, .category-drawer-close):focus-visible { outline-offset: -3px; }
 .category-drawer [role='tabpanel'] { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.drawer-language { flex: none; border-block-start: 1px solid var(--color-hairline); background: #fff; }
+.drawer-language :is(summary, button) { display: flex; align-items: center; gap: .5rem; width: 100%; min-height: 3rem; padding: .5rem 1rem; font-size: var(--text-sm); text-align: left; cursor: pointer; }
+.drawer-language summary { list-style: none; }
+.drawer-language summary::-webkit-details-marker { display: none; }
+.drawer-language button { background: var(--color-subtle); }
+.drawer-language svg { flex: none; width: 1.5rem; height: auto; }
+.drawer-language-indicator { margin-inline-start: auto; font-size: var(--text-lg); }
+.drawer-language:not([open]) .drawer-language-indicator span:last-child,
+.drawer-language[open] .drawer-language-indicator span:first-child { display: none; }
+.drawer-language :is(summary, button):focus-visible { outline-offset: -3px; }
+.category-drawer .category-drawer-account ul { padding: 0; }
+.category-drawer .category-drawer-account :is(a, .account-dropdown-signout) {
+  min-height: 2.8125rem;
+  padding: .5rem 1rem;
+  border: 0;
+  border-block-end: 1px solid #ccc;
+  border-radius: 0;
+  font-size: inherit;
+}
 .category-drawer ul { margin: 0; padding: 0 0 1rem; list-style: none; }
 .category-drawer a { display: flex; align-items: center; gap: .55rem; min-height: 2.8125rem; padding: .5rem .625rem; overflow-wrap: anywhere; }
 .category-drawer a > span:first-child { min-width: 0; }
 .category-drawer a:focus-visible { outline-offset: -2px; }
-.category-drawer a[aria-current='page'] { background: #141618; font-weight: 700; color: #fff; }
-/* The open one is dark with its words running from teal to lime, as in the bar of categories on a wide screen. */
-.category-drawer a[aria-current='page'] span { background: linear-gradient(90deg, #1fcfbb 20%, #93d633 85%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.category-drawer a[aria-current='page'] { background: #f5f5f5; box-shadow: inset 0 2px 5px rgb(0 0 0 / .05); font-weight: 700; color: #191919; }
+.category-drawer a[aria-current='page'] span { color: inherit; }
 .category-drawer :is(.category-drawer-type, .category-drawer-promo, .category-drawer-home) > span:first-child { flex: 1; }
-/* The gradient runs over the words only: the name is as wide as its text, and the arrow stays at the end of the row. */
+/* The name is as wide as its text, and the arrow stays at the end of the row. */
 .category-drawer a[aria-current='page'] > span:first-child { flex: 0 1 auto; margin-right: auto; }
 .category-drawer :is(.category-drawer-type, .category-drawer-promo, .category-drawer-home) > svg { flex: none; width: .875rem; height: .875rem; color: #6b7280; }
-.category-drawer-account { padding: 1rem .75rem; }
-.category-drawer-account nav { margin-top: .625rem; }
-.category-drawer-account nav svg { flex: none; width: 1.125rem; height: 1.125rem; }
-.category-drawer-account .account-dropdown-signout { width: 100%; }

@@ -1,9 +1,10 @@
-import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronRight, Menu, X } from 'lucide-react';
 import { number } from '../../../shared/utils/format.js';
-import { accountRoute, homeRoute, listRoute } from '../routes/route.js';
+import { homeRoute, listRoute } from '../routes/route.js';
 import { leaveMs, prefersReducedMotion } from '../utils/motion.js';
+import { DrawerLanguageSwitch } from '../components/common/LanguageSwitch.jsx';
 import { RouteLink } from '../components/common/RouteLink.jsx';
 import { categoryEntries } from '../utils/categories.js';
 import { AccountMenuContent } from './AccountDropdown.jsx';
@@ -27,10 +28,9 @@ function TypeLink({ to, navigate, current, count, children }) {
 
 // A button in the header opens the product types in a panel from the left. A modal
 // dialog keeps the focus inside, closes on Escape and gives the focus back to the button.
-export function CategoryDrawer({ route, navigate, account, hasPromotions, types, typeCounts = [] }) {
+export function CategoryDrawer({ route, navigate, account, hasPromotions, types, typeCounts = [], dialogId, tab, setTab }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
-  const [tab, setTab] = useState('menu');
+  const open = Boolean(tab);
   const drawerId = useId();
   const dialogRef = useRef(null);
   // The panel slides out first and the dialog closes after it. Until then the page behind is
@@ -62,8 +62,11 @@ export function CategoryDrawer({ route, navigate, account, hasPromotions, types,
   useEffect(() => () => clearTimeout(timer.current), []);
 
   useEffect(() => {
-    if (open && !dialogRef.current.open) dialogRef.current.showModal();
-  }, [open]);
+    if (tab && !dialogRef.current.open) {
+      dialogRef.current.showModal();
+      document.getElementById(`${drawerId}-${tab}-tab`)?.focus();
+    }
+  }, [drawerId, tab]);
 
   // The browser's back and forward buttons change the page under the panel.
   useEffect(() => { close(); }, [route, close]);
@@ -71,13 +74,13 @@ export function CategoryDrawer({ route, navigate, account, hasPromotions, types,
   const activeType = route.view === 'list' ? route.type : '';
   const entries = categoryEntries(types, typeCounts, activeType);
   return <>
-    <button type="button" className="category-drawer-button" aria-haspopup="dialog" aria-expanded={open}
-      aria-label={t('drawer.open')} onClick={() => { setTab('menu'); setOpen(true); }}>
+    <button type="button" className="category-drawer-button" aria-haspopup="dialog" aria-expanded={open} aria-controls={dialogId}
+      aria-label={t('drawer.open')} onClick={() => setTab('menu')}>
       <Menu aria-hidden="true" />
     </button>
-    <dialog ref={dialogRef} className="category-drawer" aria-label={t('drawer.shop')} onClose={() => {
+    <dialog id={dialogId} ref={dialogRef} className="category-drawer" aria-label={t('drawer.shop')} onClose={() => {
         finish();
-        setOpen(false);
+        setTab(null);
       }}
       // Escape slides the panel out like the other ways of closing it.
       onCancel={(event) => {
@@ -102,16 +105,7 @@ export function CategoryDrawer({ route, navigate, account, hasPromotions, types,
           }}>
             {drawerTabs.map(({ key, label }) => <button key={key} type="button" id={`${drawerId}-${key}-tab`}
               role="tab" aria-selected={tab === key} aria-controls={`${drawerId}-${key}`} tabIndex={tab === key ? 0 : -1}
-              onClick={() => {
-                // The account tab goes straight to the account page.
-                if (key === 'account') {
-                  focusAfter.current = '#catalog-heading';
-                  navigate(accountRoute, { after: toList });
-                  close();
-                  return;
-                }
-                setTab(key);
-              }}>{t(label)}</button>)}
+              onClick={() => setTab(key)}>{t(label)}</button>)}
           </div>
           <button type="button" className="category-drawer-close" onClick={close} aria-label={t('drawer.close')}>
             <X aria-hidden="true" />
@@ -135,8 +129,10 @@ export function CategoryDrawer({ route, navigate, account, hasPromotions, types,
         </div>
         <div id={`${drawerId}-account`} className="category-drawer-account" role="tabpanel"
           aria-labelledby={`${drawerId}-account-tab`} hidden={tab !== 'account'}>
-          <AccountMenuContent customer={account.customer} navigate={navigate} onSignOut={() => { close(); account.signOut(); }} />
+          <AccountMenuContent customer={account.customer} navigate={navigate} showIcons={false}
+            onSignOut={() => { close(); account.signOut(); }} />
         </div>
+        {open && <DrawerLanguageSwitch />}
       </div>
     </dialog>
   </>;

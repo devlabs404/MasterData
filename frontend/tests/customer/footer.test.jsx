@@ -11,9 +11,8 @@ const render = (props) => renderToStaticMarkup(<StoreFooter navigate={() => {}} 
 
 it('shows the shop, its contact and the language in the foot', () => {
   const foot = render({ company });
-  for (const value of ['<footer class="store-footer"', 'Example Co.', '1 Example Road', 'เลขประจำตัวผู้เสียภาษี 0000000000000', 'โทร 000-0000',
-    'ช่องทางติดต่อ', 'ข้อมูลร้าน', 'สงวนลิขสิทธิ์', 'language-switch-up', 'title="Facebook"', 'title="LINE"']) expect(foot).toContain(value);
-  // The marks are light on the dark foot.
+  for (const value of ['<footer class="store-footer store-container"', 'Example Co.', '1 Example Road', 'เลขประจำตัวผู้เสียภาษี 0000000000000', 'โทร 000-0000',
+    'ช่องทางติดต่อ', 'ข้อมูลร้าน', 'สงวนลิขสิทธิ์', 'language-switch-footer', '<span>THAI</span>', 'lang="en"', 'title="Facebook"', 'title="LINE"']) expect(foot).toContain(value);
   expect(foot).toContain('fill="#d1d5db"');
 });
 
@@ -25,7 +24,9 @@ it('links to the account pages', () => {
 it('gives a guest no way into the shop and no second language button', () => {
   const foot = render({ guest: true });
   for (const value of ['ช่องทางติดต่อ', 'สงวนลิขสิทธิ์', 'title="LINE"']) expect(foot).toContain(value);
-  for (const value of ['href="/', 'บัญชีผู้ใช้งาน', 'language-switch']) expect(foot).not.toContain(value);
+  expect(foot).toMatch(/class="store-footer-logo"><img src="[^"]*logo-sropron-dark\.png"/);
+  expect(foot).not.toMatch(/<a\b[^>]*href="\//);
+  for (const value of ['บัญชีผู้ใช้งาน', 'language-switch']) expect(foot).not.toContain(value);
 });
 
 it('leaves out the parts the shop has nothing to show for', () => {

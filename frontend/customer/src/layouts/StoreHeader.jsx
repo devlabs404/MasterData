@@ -1,9 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Search, X } from 'lucide-react';
-import logoUrl from '../../../shared/assets/sptc-wordmark.svg';
-import { SocialIcons } from '../components/common/SocialIcons.jsx';
-import { LanguageSwitch } from '../components/common/LanguageSwitch.jsx';
+import logoUrl from '../../../shared/assets/logo-sropron-light.png';
 import { homeRoute } from '../routes/route.js';
 import { useHideOnScroll } from '../services/use-hide-on-scroll.js';
 import { RouteLink } from '../components/common/RouteLink.jsx';
@@ -21,6 +19,8 @@ export function StoreHeader({
 }) {
   const { t } = useTranslation();
   const { hidden, instant } = useHideOnScroll();
+  const drawerId = useId();
+  const [drawerTab, setDrawerTab] = useState(null);
   // While the search is in use, results show under the box once there is enough to search for.
   // The page around them is dimmed; on a phone it is dimmed as soon as the box is used.
   const [searching, setSearching] = useState(false);
@@ -54,18 +54,12 @@ export function StoreHeader({
   return <header className={className}>
     {searching && <div className="search-backdrop" onClick={stopSearching} aria-hidden="true" />}
     <div className="store-container store-head">
-      <div className="store-utility">
-        <p className="store-announcement"><SocialIcons />{t('header.announcement')}</p>
-        <div className="store-utility-end">
-          {demo && <span className="store-demo-badge">{t('common.demo')}</span>}
-          <LanguageSwitch />
-        </div>
-      </div>
+      {demo && <span className="store-demo-badge">{t('common.demo')}</span>}
       <div className="store-topbar-inner">
         <CategoryDrawer route={route} navigate={navigate} account={account} hasPromotions={hasPromotions} types={types}
-          typeCounts={typeCounts} />
+          typeCounts={typeCounts} dialogId={drawerId} tab={drawerTab} setTab={setDrawerTab} />
         <RouteLink to={homeRoute} navigate={navigate} after={toHome} className="store-brand">
-          <img className="store-wordmark" src={logoUrl} alt="SPTC" width="246" height="78" />
+          <img className="store-header-logo" src={logoUrl} alt="SPTC" width="800" height="218" />
         </RouteLink>
         <form className="store-search" role="search"
           onSubmit={(event) => {
@@ -93,8 +87,11 @@ export function StoreHeader({
           {suggesting && <SearchPanel term={term} types={types} typeCounts={typeCounts} navigate={navigate} onPick={stopSearching} />}
         </form>
       </div>
-      <HeaderActions account={account} cart={cart} count={cartCount} navigate={navigate} />
+      <HeaderActions account={account} cart={cart} count={cartCount} navigate={navigate}
+        drawerId={drawerId} drawerOpen={Boolean(drawerTab)} onOpenAccount={() => setDrawerTab('account')} />
     </div>
-    <CategoryNav route={route} navigate={navigate} hasPromotions={hasPromotions} types={types} typeCounts={typeCounts} />
+    <div className="category-band">
+      <CategoryNav route={route} navigate={navigate} hasPromotions={hasPromotions} types={types} typeCounts={typeCounts} />
+    </div>
   </header>;
 }

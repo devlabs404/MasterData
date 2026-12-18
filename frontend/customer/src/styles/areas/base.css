@@ -1,14 +1,13 @@
 :root {
   /* How much of its strength a control keeps while the pointer is on it. */
   --hover-dim: .72;
-  /* The header's text, dark blocks and cart count. */
+  /* Header text, accents and the cart count. */
   --color-header-text: #333;
-  --color-header-dark: #333;
-  --color-count: #ffe900;
-  /* The price and add-to-cart button on a product card. */
-  --color-price: #dc0073;
-  --color-money: #cc0000; /* the amounts of money: the price of a product, and what a cart or an order comes to */
-  --color-cart-add: #009aa9;
+  --color-header-dark: #191919;
+  --color-count: #fab943;
+  /* Product and cart accents. */
+  --color-money: var(--color-ink);
+  --color-cart-add: var(--color-brand);
   /* Every corner in the shop: boxes, controls, and pictures. Circles keep their own 50%. */
   --ui-radius: 4px;
   --control-radius: 4px;
@@ -25,16 +24,21 @@
   --text-3xl: 2rem;     /* 32px: the product page's price and the sign-in brand */
   --font-sans: system-ui, -apple-system, 'Segoe UI', 'Leelawadee UI', Tahoma, sans-serif;
   --color-ink: #111827;
-  /* The logo is a teal flame and a black one. White text needs a darker teal than the logo itself. */
-  --color-brand: #02b7af;
+  /* Storefront palette. */
+  --color-brand: #70459f;
   --color-dark: #121111;
-  --color-action: #0f766e;
-  --color-action-hover: #115e59;
-  --color-tint: #e6f6f4;
+  --color-action: var(--color-brand);
+  --color-action-hover: #5a3582;
+  --color-action-active: #472968;
+  --color-brand-end: #fab943;
+  --color-brand-gradient: linear-gradient(90deg, var(--color-brand), #b65f90 55%, var(--color-brand-end));
+  --color-tint-gradient: linear-gradient(120deg, #ede2fa, #f9f5fe);
+  --color-tint: #f5effc;
+  --color-brand-border: #d8c6ee;
   --color-canvas: #fff;
   /* Fills for controls and boxes, which would disappear on the white page. */
-  --color-subtle: #f3f5f5;
-  --color-hairline: #e2e9e8;
+  --color-subtle: #f7f7f7;
+  --color-hairline: #e5e5e5;
 }
 
 @layer base {

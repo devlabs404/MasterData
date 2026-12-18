@@ -6,7 +6,7 @@ import { prefersReducedMotion } from '../../utils/motion.js';
 const roundMs = 2400;
 const spinShare = 0.62;
 const smile = { start: 25, length: 130 };
-const colors = ['#22e6d6', '#2fd9a8', '#a8e22c'];
+const colors = ['#e09116', '#fcd078'];
 const eyeX = [37, 63];
 
 const clamp = (value) => Math.min(1, Math.max(0, value));
@@ -71,7 +71,7 @@ export function Loader({ small = false, silent = false, instant = false }) {
       <svg className="loader-face" viewBox="0 0 100 100" focusable="false">
         <defs>
           <linearGradient id={gradient} x1="0" y1="0" x2="100" y2="60" gradientUnits="userSpaceOnUse">
-            {colors.map((color, index) => <stop key={color} offset={index / 2} stopColor={color} />)}
+            {colors.map((color, index) => <stop key={color} offset={index} stopColor={color} />)}
           </linearGradient>
         </defs>
         {/* pathLength makes one unit of the dash one degree. */}

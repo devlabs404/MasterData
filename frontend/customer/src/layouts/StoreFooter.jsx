@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import logoUrl from '../../../shared/assets/sptc-wordmark.svg';
+import logoUrl from '../../../shared/assets/logo-sropron-dark.png';
 import { accountRoute, addressRoute, homeRoute, ordersRoute } from '../routes/route.js';
 import { LanguageSwitch } from '../components/common/LanguageSwitch.jsx';
 import { RouteLink } from '../components/common/RouteLink.jsx';
@@ -18,10 +18,10 @@ const accountLinks = [
 // part with nothing to show is left out.
 export function StoreFooter({ company = null, navigate, guest = false }) {
   const { t } = useTranslation();
-  const logo = <img src={logoUrl} alt="SPTC" width="246" height="78" />;
-  return <footer className="store-footer" aria-label={t('footer.label')}>
-    {!guest && <div className="store-footer-top"><LanguageSwitch className="language-switch-up" /></div>}
-    <div className="store-container store-footer-grid">
+  const logo = <img src={logoUrl} alt="SPTC" width="800" height="218" />;
+  return <footer className="store-footer store-container" aria-label={t('footer.label')}>
+    {!guest && <div className="store-footer-top"><LanguageSwitch inFooter /></div>}
+    <div className="store-footer-grid">
       <section className="store-footer-brand">
         {guest
           ? <span className="store-footer-logo">{logo}</span>

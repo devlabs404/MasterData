@@ -10,14 +10,14 @@
     "language": "ภาษา"
   },
   "header": {
-    "announcement": "ดูโปรโมชันและราคาสินค้าล่าสุดของ SPTC.",
+    "yourCart": "ตะกร้า",
     "searchPlaceholder": "ใส่คำค้นหาที่นี่",
     "searchLabel": "ค้นหาชื่อหรือรหัสสินค้า",
     "clearSearch": "ล้างคำค้นหา",
     "search": "ค้นหา",
     "cart": "ตะกร้า",
     "cartLabel_other": "ตะกร้า มีสินค้า {{count}} ชิ้น",
-    "account": "บัญชี"
+    "account": "ลูกค้า"
   },
   "accountMenu": {
     "orders": "ประวัติการสั่งซื้อ",
@@ -28,6 +28,8 @@
     "signOut": "ออกจากระบบ"
   },
   "cartPreview": {
+    "details": "ดูรายละเอียด",
+    "subtotal": "รวมรายการนี้ {{total}}",
     "title": "ตะกร้าของคุณ",
     "count_other": "{{count}} สินค้า",
     "toCart": "ไปที่ตะกร้า",

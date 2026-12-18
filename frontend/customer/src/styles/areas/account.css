@@ -19,7 +19,7 @@
 .account-menu-toggle { display: none; }
 /* The cards are framed like the panel of similar products, with plain corners: a top edge running from
    teal to lime, a soft fade down the sides and a soft shadow. */
-.profile-card, .info-card { border: 1px solid transparent; border-top-width: 3px; border-radius: var(--ui-radius); background: linear-gradient(#fff, #fff) padding-box, linear-gradient(180deg, transparent .25rem, var(--color-hairline) 4.5rem) border-box, linear-gradient(90deg, #1fcfbb, #93d633) border-box; box-shadow: 0 3px 12px rgb(18 17 17 / .08); }
+.profile-card, .info-card { border: 1px solid transparent; border-top-width: 3px; border-radius: var(--ui-radius); background: linear-gradient(#fff, #fff) padding-box, linear-gradient(180deg, transparent .25rem, var(--color-hairline) 4.5rem) border-box, var(--color-brand-gradient) border-box; box-shadow: 0 3px 12px rgb(18 17 17 / .08); }
 .profile-card { display: flex; align-items: center; gap: 1rem; min-width: 0; padding: 1.25rem; }
 .profile-card > div { min-width: 0; }
 .profile-avatar { flex: none; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--color-subtle); color: #4b5563; }
@@ -55,9 +55,9 @@
 .info-card dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
 .address-card > div { display: grid; gap: .35rem; justify-items: start; padding: .75rem 1.25rem 1.25rem; overflow-wrap: anywhere; color: #374151; }
 .address-name { font-weight: 700; color: var(--color-ink); }
-.text-button { min-height: 2.75rem; font-weight: 700; color: var(--color-action); text-decoration: underline; text-underline-offset: .2em; }
+.text-button { min-height: 2.75rem; font-weight: 700; color: var(--color-ink); text-decoration: underline; text-underline-offset: .2em; }
 html:has(.form-dialog[open]) { overflow: hidden; }
-.form-dialog { border-radius: var(--ui-radius); margin: auto; width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: 0; background: linear-gradient(120deg, #f4fcf0, #eef9fd); color: var(--color-ink); }
+.form-dialog { border-radius: var(--ui-radius); margin: auto; width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: 0; background: var(--color-canvas); color: var(--color-ink); }
 .form-dialog::backdrop { background: rgb(18 17 17 / .55); }
 .form-dialog form { display: grid; gap: 1rem; padding: 1.25rem 1.5rem 1.5rem; }
 .form-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }

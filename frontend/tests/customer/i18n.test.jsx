@@ -64,16 +64,14 @@ it('says one item and many items in English, and one form in Thai', () => {
   expect(t('header.cartLabel', { count: 3 })).toBe('ตะกร้า มีสินค้า 3 ชิ้น');
 });
 
-it('shows the language in use, and the list of languages with that one marked', () => {
+it('shows the current language and keeps the shared login and header panel closed initially', () => {
   const marks = renderToStaticMarkup(<LanguageSwitch />);
-  expect(marks).toContain('<span>Thai</span>');
-  expect(marks).toContain('>English</button>');
-  expect(marks.match(/aria-pressed="true"/g)).toHaveLength(1);
-  expect(marks).toMatch(/lang="th" aria-pressed="true"/);
-  // The list stays closed until it is asked for.
+  expect(marks).toContain('<span>ภาษา</span><span>THAI</span>');
+  expect(marks).not.toContain('language-switch-list');
+  expect(marks).not.toContain('language-panel');
   expect(marks).toContain('aria-expanded="false"');
   setLanguage('en');
-  expect(renderToStaticMarkup(<LanguageSwitch />)).toContain('<span>English</span>');
+  expect(renderToStaticMarkup(<LanguageSwitch />)).toContain('<span>Language</span><span>ENGLISH</span>');
 });
 
 it('counts the listed products in the language of the page', () => {
