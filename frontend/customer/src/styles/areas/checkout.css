@@ -21,7 +21,7 @@
 
 .checkout-page { padding-top: .75rem; align-content: start; }
 .checkout { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 1rem; align-items: start; }
-.checkout-card { display: grid; gap: 1rem; min-width: 0; padding: 1.25rem; border-radius: var(--ui-radius); background: linear-gradient(120deg, #f4fcf0, #eef9fd); box-shadow: 0 3px 10px rgb(18 17 17 / .1); }
+.checkout-card { display: grid; gap: 1rem; min-width: 0; padding: 1.25rem; border-radius: var(--ui-radius); background: var(--color-canvas); box-shadow: 0 3px 10px rgb(18 17 17 / .1); }
 .checkout-title { display: flex; align-items: center; gap: .75rem; }
 .checkout-title h2 { font-size: var(--text-xl); font-weight: 800; }
 .delivery-art { flex: none; width: 4.5rem; height: auto; }
@@ -30,7 +30,7 @@
 /* As on the sign-in form, the room held for a message parts the boxes. The address dialog is the same. */
 .checkout-part .line-field, .form-dialog .line-field { margin-bottom: -.75rem; }
 /* The line of the box in use runs in the colours of the confirm button. */
-.checkout-part .line-box::after, .form-dialog .line-box::after { background: linear-gradient(90deg, #1fcfbb 20%, #93d633 85%); }
+.checkout-part .line-box::after, .form-dialog .line-box::after { background: var(--color-brand-gradient); }
 .checkout-part .has-problem .line-box::after, .form-dialog .has-problem .line-box::after { background: #b3261e; }
 /* The legend sits inside the frame, as a heading. */
 .checkout-part legend { float: left; width: 100%; margin-bottom: .25rem; font-size: var(--text-lg); font-weight: 800; }
@@ -45,7 +45,7 @@
 .checkout-keep input { flex: none; width: 1.125rem; height: 1.125rem; accent-color: var(--color-dark); }
 /* The address on the account, ticked while the form below holds it. */
 .checkout-saved { display: flex; align-items: flex-start; gap: .75rem; min-width: 0; padding: .875rem 1rem; border: 2px solid var(--color-hairline); border-radius: var(--ui-radius); background: #fff; cursor: pointer; }
-.checkout-saved:has(input:checked) { border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #1fcfbb, #93d633) border-box; }
+.checkout-saved:has(input:checked) { border-color: var(--color-brand); }
 .checkout-saved input { flex: none; width: 1.125rem; height: 1.125rem; margin-top: .2rem; accent-color: var(--color-dark); }
 .checkout-saved > span { display: grid; gap: .125rem; min-width: 0; overflow-wrap: anywhere; }
 /* Confirmed details cannot be entered: grey, with the usual pointer. */
@@ -56,7 +56,7 @@
 
 .checkout-side { display: grid; gap: 1rem; min-width: 0; }
 .checkout-summary { overflow: hidden; border: 1px solid var(--color-hairline); border-radius: var(--ui-radius); background: #fff; }
-.checkout-items-toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .75rem 1.25rem; background: linear-gradient(120deg, #f4fcf0, #eef9fd); font-weight: 700; text-align: left; cursor: pointer; }
+.checkout-items-toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .75rem 1.25rem; background: linear-gradient(120deg, #fef3d4, #fffaf0); color: var(--color-ink); font-weight: 700; text-align: left; cursor: pointer; }
 .checkout-items-toggle:focus-visible { outline-offset: -2px; }
 .checkout-items-toggle svg { flex: none; width: 1.25rem; height: 1.25rem; transition: rotate 320ms cubic-bezier(.4, 0, .2, 1); }
 .checkout-items-toggle[aria-expanded='true'] svg { rotate: 180deg; }
@@ -79,8 +79,8 @@
 .checkout-grand { margin-top: .5rem; padding-top: 1rem !important; border-top: 1px solid var(--color-hairline); }
 .checkout-grand dd { font-size: var(--text-2xl); font-weight: 700; color: var(--color-money); }
 /* The colours of the reference run from teal to lime; dark text stays easy to read on both. */
-.checkout-confirm { min-height: 4rem; border-radius: var(--control-radius); background: linear-gradient(90deg, #1fcfbb 20%, #93d633 85%); color: var(--color-dark); font-size: var(--text-xl); font-weight: 800; transition: scale var(--motion-fast) ease, opacity var(--motion-fast) ease; }
-.checkout-confirm:hover:not(:disabled) { opacity: var(--hover-dim); }
-.checkout-confirm:active:not(:disabled) { scale: .98; }
+.checkout-confirm { min-height: 4rem; border-radius: var(--control-radius); background: #fab943; color: var(--color-dark); font-size: var(--text-xl); font-weight: 800; transition: scale var(--motion-fast) ease, opacity var(--motion-fast) ease; }
+.checkout-confirm:hover:not(:disabled) { background: #e9a832; }
+.checkout-confirm:active:not(:disabled) { background: #d99824; scale: .98; }
 .checkout-confirm:disabled { opacity: .45; }
 

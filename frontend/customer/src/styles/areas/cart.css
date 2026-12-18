@@ -59,13 +59,14 @@ html:has(.confirm-dialog[open]:not(.is-closing)) { overflow: hidden; }
 
 /* The summary: a heading about delivery on a soft ground, then the total, then the way on. */
 .cart-mine { overflow: hidden; }
-.cart-delivery { padding: 1.25rem; background: linear-gradient(120deg, #f4fcf0, #eef9fd); }
+.cart-delivery { padding: 1.25rem; background: linear-gradient(120deg, #fef3d4, #fffaf0); color: var(--color-ink); }
 .cart-delivery h3 { font-size: var(--text-xl); font-weight: 800; }
 .cart-total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .25rem .75rem; padding: 1.75rem 1rem; text-align: center; }
 .cart-total strong { font-size: var(--text-lg); font-weight: 700; color: var(--color-ink); }
 /* Dark text stays easy to read from the teal end to the lime end. */
-.next-button { display: flex; width: 100%; align-items: center; justify-content: center; gap: .6rem; min-height: 4rem; border-radius: var(--control-radius); background: linear-gradient(90deg, #1fcfbb 20%, #93d633 85%); color: var(--color-dark); font-size: var(--text-xl); font-weight: 800; }
-.next-button:hover:not(:disabled) { opacity: var(--hover-dim); }
+.next-button { display: flex; width: 100%; align-items: center; justify-content: center; gap: .6rem; min-height: 4rem; border-radius: var(--control-radius); background: #fab943; color: var(--color-dark); font-size: var(--text-xl); font-weight: 800; }
+.next-button:hover:not(:disabled) { background: #e9a832; }
+.next-button:active:not(:disabled) { background: #d99824; }
 .next-button:disabled { opacity: .45; }
 .next-button:focus-visible { outline: 3px solid var(--color-dark); outline-offset: -6px; }
 .next-button svg { width: 1.35rem; height: 1.35rem; }
@@ -149,7 +150,7 @@ html:has(.added-dialog[open]:not(.is-closing)) { overflow: hidden; }
 .added-total-sum dd { font-size: var(--text-xl); font-weight: 800; color: var(--color-ink); }
 .added-continue, .added-go { display: flex; width: 100%; align-items: center; justify-content: center; min-height: 2.75rem; margin-top: .75rem; border: 1px solid #333; border-radius: var(--control-radius); font-weight: 700; }
 .added-continue { margin-top: 0; background: #fff; color: #222; }
-.added-go { background: var(--color-dark); color: #fff; }
+.added-go { border-color: var(--color-header-dark); background: var(--color-header-dark); color: #fff; }
 .added-continue:hover, .added-go:hover { opacity: var(--hover-dim); }
 @media (max-width: 860px) {
   .added-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 3.5rem 1rem 1.25rem; }

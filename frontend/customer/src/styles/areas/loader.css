@@ -1,7 +1,7 @@
 /* The loading picture: an arc that settles into a smile, on a tile like frosted glass with
    two large corners and two small ones. */
 .loader { display: inline-grid; place-items: center; }
-.loader-tile { display: grid; place-items: center; width: 7.5rem; height: 7.5rem; border-radius: 2.25rem var(--ui-radius); background: rgb(240 250 252 / .72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgb(15 60 70 / .14), inset 0 0 0 1px rgb(255 255 255 / .6); }
+.loader-tile { display: grid; place-items: center; width: 7.5rem; height: 7.5rem; border-radius: 2.25rem var(--ui-radius); background: rgb(255 248 232 / .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgb(250 185 67 / .22), inset 0 0 0 1px rgb(255 255 255 / .65); }
 .loader-face { width: 4.5rem; height: 4.5rem; overflow: visible; }
 .loader-arc { fill: none; stroke-width: 11; stroke-linecap: round; }
 .loader-eye { transform-box: fill-box; transform-origin: center; }

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Eye, EyeClosed } from 'lucide-react';
-import logoUrl from '../../../shared/assets/sptc-wordmark.svg';
+import logoUrl from '../../../shared/assets/logo-sropron-light.png';
 import { LineField } from '../components/common/LineField.jsx';
 import { Loader } from '../components/common/Loader.jsx';
 import { LogoRows } from '../components/common/LogoRows.jsx';
@@ -115,8 +115,12 @@ export function LoginPage({ demo = false, expired = false, onLogin }) {
       {/* The logo in rows along the foot of the page. */}
       <LogoRows className="login-pattern" />
 
-      <img className="login-wordmark" src={logoUrl} alt="SPTC" width="246" height="78" />
+      <img className="login-wordmark" src={logoUrl} alt="SPTC" width="800" height="218" />
       <div className="login-layout">
+        <svg className="login-smile" viewBox="0 0 260 260" aria-hidden="true" fill="currentColor">
+          <path fillRule="evenodd" d="M130 5C201 2 255 57 254 128C256 198 200 254 129 255C57 257 4 198 6 129C5 63 59 7 130 5ZM122 20C70 22 21 73 22 132C23 194 71 239 130 239C193 238 240 189 238 127C236 70 193 23 130 16Q118 15 122 20Z" />
+          <path d="M82 96C80 76 108 73 108 94C109 117 84 117 82 96ZM152 93C153 75 179 76 178 96C176 117 151 115 152 93ZM62 145C61 135 74 132 78 142C94 194 164 199 184 143C188 131 202 135 200 147C186 224 78 225 62 145Z" />
+        </svg>
         <div className="login-stage">
           <p className="login-hello" aria-hidden="true">{translate(greeting)}</p>
           <div className="login-card">

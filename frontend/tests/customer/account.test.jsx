@@ -206,13 +206,16 @@ it('adds a chosen quantity without going past the limit of a line', async () => 
   await store.close();
 });
 
-it('counts every piece on the header cart, not the number of lines', () => {
+it('shows the cart total and announces the full piece count in the header', () => {
   const render = (quantities) => renderToStaticMarkup(<App account={{ customer: { id: 'C-1', name: 'ร้านหนึ่ง' }, store: {}, signOut: () => {} }}
-    cart={{ items: quantities.map((qty, index) => ({ id: String(index), qty })), status: 'ready', saving: false, error: '' }} />);
+    cart={{ items: quantities.map((qty, index) => ({ id: String(index), qty, price: 10, orderable: true })), status: 'ready', saving: false, error: '' }} />);
   expect(render([3, 2])).toContain('aria-label="ตะกร้า มีสินค้า 5 ชิ้น"');
-  expect(render([3, 2])).toContain('class="store-cart-count">5</span>');
+  expect(render([3, 2])).toContain('ตะกร้า</span><span>฿50.00</span>');
   const many = render([999, 2]);
-  expect(many).toContain('class="store-cart-count">999+</span>');
+  expect(many).toContain('ตะกร้า</span><span>฿10,010.00</span>');
+  expect(many).toContain('class="mobile-cart-count" aria-hidden="true">99+</span>');
+  expect(render([3, 2])).toContain('class="mobile-cart-count" aria-hidden="true">5</span>');
+  expect(render([])).not.toContain('mobile-cart-count');
   expect(many).toContain('aria-label="ตะกร้า มีสินค้า 1001 ชิ้น"');
 });
 
@@ -418,7 +421,7 @@ it('shows what the cart holds, what it comes to and the way to the cart page', (
     { id: '2', name: 'แชมพู', price: '0', qty: 1, image: '', orderable: false },
   ] });
   // The title and the count of lines, each line with its amount and the way to take it out, the total, and the way on.
-  for (const value of ['ตะกร้าของคุณ', '2 สินค้า', 'สบู่', '฿70.50', 'แชมพู', 'aria-label="นำ สบู่ ออก"', 'aria-label="เพิ่มจำนวน สบู่"', 'รวม :', 'href="/cart/">ไปที่ตะกร้า</a>', 'aria-label="ไปที่ตะกร้า"']) expect(full).toContain(value);
+  for (const value of ['ตะกร้าของคุณ', '2 สินค้า', 'สบู่', '฿35.25', 'ดูรายละเอียด', 'รวมรายการนี้ ฿70.50', '<strong>฿70.50</strong>', 'แชมพู', 'aria-label="นำ สบู่ ออก"', 'aria-label="เพิ่มจำนวน สบู่"', 'รวม :', 'href="/cart/">ไปที่ตะกร้า</a>', 'aria-label="ไปที่ตะกร้า"']) expect(full).toContain(value);
   // A line with no price shows 0, and is not counted in the total.
   expect(full).toContain('฿0.00');
   expect(render({ status: 'ready', items: [] })).toContain('ไม่มีสินค้าในตะกร้า');
@@ -499,10 +502,11 @@ it('writes the order as a formal document with the seller, the parties, the line
   expect(page).toContain('<dt>อีเมล:</dt> <dd></dd>');
   expect(page).toContain('ที่อยู่: 1 ถนนตัวอย่าง\nตำบลตัวอย่าง อำเภอตัวอย่าง');
   expect(page).not.toMatch(/รหัสสินค้า|SP-1/);
-  expect(page).not.toMatch(/Purchase Order|Customer Details|Order Details|Shipping Address/);
+  expect(page).toContain('<small lang="en">Purchase Order</small>');
+  expect(page).not.toMatch(/Customer Details|Order Details|Shipping Address/);
   // With no seller details set, the document has the logo only, and nothing is made up.
   const bare = renderToStaticMarkup(<OrderDocument order={{ ...order, company: null, remark: '' }} />);
-  expect(bare).not.toContain('doc-seller"><img src="/assets/sidebar-logo');
+  expect(bare).toMatch(/class="doc-seller"><img src="[^"]*logo-sropron-light\.png"/);
   for (const value of ['เลขประจำตัวผู้เสียภาษี', 'รหัสลูกค้า']) expect(bare).not.toContain(value);
   expect(bare).toContain('<td class="doc-remark" colSpan="6"><strong>หมายเหตุ :</strong></td>');
   expect(bare).toContain('ใบสั่งซื้อ');

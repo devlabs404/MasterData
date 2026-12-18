@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import placeholderLogo from '../../../../shared/assets/favicon-transparent.png';
+import placeholderLogo from '../../../../shared/assets/logo-sropron-light.png';
 import { FadeImage } from '../common/FadeImage.jsx';
 
 // Shows the product photo, or the SPTC logo when there is none or it fails to load. The logo says

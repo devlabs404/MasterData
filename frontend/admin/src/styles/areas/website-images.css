@@ -38,7 +38,7 @@
 .website-image-order-controls [aria-disabled='true'], .website-image-main button:disabled { opacity: .55; cursor: default; }
 .website-image-grid [data-drag-source] { opacity: .65; cursor: grabbing; }
 .website-image-grid .is-moving { position: relative; z-index: 1; pointer-events: none; }
-.website-image-grid [data-drop-target] { outline: 3px solid var(--action-text); outline-offset: -3px; }
+.website-image-grid [data-drop-target] { outline: 3px solid var(--action-focus); outline-offset: -3px; }
 .website-image-main { overflow-x: clip; }
 @media (min-width: 901px) {
   .website-image-main { overflow-x: hidden; overflow-y: auto; }

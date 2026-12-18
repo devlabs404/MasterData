@@ -3,7 +3,7 @@
   html { background: var(--surface); color: var(--color-ink); font-family: var(--font-sans); }
   body { min-width: 280px; }
   button:not(:disabled) { cursor: pointer; }
-  button:focus-visible, a:focus-visible { outline: 2px solid var(--action-text); outline-offset: 4px; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--action-focus); outline-offset: 4px; }
 }
 
 /* Theme logo. A chosen theme wins; without one the system setting decides, as the colours do. */

@@ -8,6 +8,7 @@
   --surface-page: light-dark(#f6f7f9, #100f0d);
   --surface-subtle: light-dark(#f9f9fa, #100f0d);
   --surface-faint: light-dark(#fafafa, #1a1916);
+  --surface-selected: light-dark(#efefef, #353535);
   --surface-hover: light-dark(#e1e6ee, #2f2d28);
   --surface-badge: light-dark(#e8edf5, #2a2824);
   --surface-tint: light-dark(#f1f1ef, #23211e);
@@ -33,18 +34,18 @@
   --text-body: light-dark(#374151, #cbc9c3);
   --text-secondary: light-dark(#4b5563, #bab7b0);
   --text-faint: light-dark(#64748b, #949088);
-  --text-link: light-dark(#161512, #e3e1de);
+  --text-link: var(--action-text);
   --text-success: light-dark(#047857, #6bd8ab);
   --text-danger: light-dark(#a51c1c, #ff9d94);
   --text-warning: light-dark(#704600, #f3c775);
-  --action-text: light-dark(#161512, #e3e1de);
+  --action-text: var(--primary-bg);
+  --action-focus: var(--primary-bg);
   --backdrop: light-dark(rgb(17 24 39 / .48), rgb(0 0 0 / .62));
   --hover-shade: light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .1));
   --nav-button-bg: light-dark(rgb(255 255 255 / .92), rgb(22 21 18 / .92));
-  /* Buttons are black and white: black fill in light mode, cream fill with dark text in dark mode. */
-  --primary-bg: light-dark(#161512, #e3e1de);
-  --primary-bg-hover: light-dark(#3a3731, #ffffff);
-  --primary-text: light-dark(#ffffff, #161512);
+  --primary-bg: light-dark(var(--color-brand), #fff);
+  --primary-bg-hover: light-dark(#333, #e5e5e5);
+  --primary-text: light-dark(#fff, var(--color-brand));
 }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
@@ -52,9 +53,9 @@
 @theme {
   --font-sans: system-ui, -apple-system, 'Segoe UI', 'Leelawadee UI', Tahoma, sans-serif;
   --color-ink: light-dark(#111827, #e3e1de);
-  --color-brand: #3b82f6;
-  --color-action: light-dark(#161512, #e3e1de);
-  --color-action-hover: light-dark(#3a3731, #ffffff);
+  --color-brand: #191919;
+  --color-action: var(--primary-bg);
+  --color-action-hover: var(--primary-bg-hover);
   --color-blue-surface: light-dark(#efeeec, #2a2824);
   --color-navy: light-dark(#161512, #e3e1de);
   --color-mint: #10b981;

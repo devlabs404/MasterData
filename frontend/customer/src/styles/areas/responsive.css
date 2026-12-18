@@ -63,11 +63,10 @@
   .store-carousel { aspect-ratio: 16 / 9; }
 }
 
-@media (min-width: 761px) and (max-width: 900px) {
-  .store-topbar-inner:has(.category-drawer-button) .store-search { margin-left: 3rem; }
-}
+.mobile-cart-count { display: none; }
+.store-actions .mobile-account-action { display: none; }
 
-/* Narrow header: the message, then the logo with account and cart, then search. */
+/* Balance the side columns to keep the shop logo centered. */
 @media (max-width: 760px) {
   .store-topbar { border-bottom: 0; }
   .category-drawer { inset-inline: 0; width: 100vw; }
@@ -76,17 +75,33 @@
   .breadcrumb :is(a, .breadcrumb-current) { padding-block: 0; }
   .breadcrumb-current { font-weight: 400; }
   .breadcrumb-separator { display: inline-block; width: .75rem; height: .75rem; margin-inline: .375rem; vertical-align: -.1em; }
-  .store-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'utility utility utility' 'menu brand actions' 'search search search'; border-bottom: 1px solid var(--color-hairline); }
-  .category-drawer-button { grid-area: menu; align-self: center; }
-  .store-utility { grid-area: utility; padding-right: 0; }
-  .store-announcement { font-size: var(--text-sm); }
+  .store-head {
+    width: 100%;
+    padding-inline: .75rem;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: 'menu brand actions' 'search search search';
+    grid-template-rows: 3.5rem auto;
+    column-gap: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .store-head > .store-demo-badge { position: absolute; left: 3rem; top: .875rem; font-size: .625rem; }
   .store-topbar-inner { display: contents; }
-  .store-brand { grid-area: brand; align-self: center; justify-self: start; max-width: 100%; }
-  /* Flush with the edge of the screen: it takes back the margin the container leaves at the side. */
-  .store-actions { grid-area: actions; position: relative; height: 3.75rem; margin-right: calc(-1 * var(--store-gutter, 1rem)); }
-  .store-action { width: 4.25rem; gap: .2rem; font-size: var(--text-sm); }
-  .store-action svg { width: 1.6rem; height: 1.6rem; }
-  .store-search { grid-area: search; width: auto; margin: .25rem 0 .5rem; }
+  .store-topbar .category-drawer-button { grid-area: menu; margin-left: -.25rem; }
+  .store-head .store-brand { grid-area: brand; justify-self: center; }
+  .store-header-logo { width: 7rem; }
+  .store-actions { grid-area: actions; justify-self: end; background: transparent; }
+  .store-actions .store-action { background: transparent; }
+  .store-actions .store-action:is(:hover, :active, [aria-expanded="true"]) { background: transparent; color: #000; }
+  .store-actions .store-action > img { width: 22px; height: 22px; }
+  /* Lucide leaves space inside its viewBox. Match the visible height of the account circle. */
+  .header-cart-icon { width: 24px; height: 24px; }
+  .store-actions > .language-switch, .store-actions .header-caption { display: none; }
+  .store-actions > .account-dropdown { display: none; }
+  .store-actions .mobile-account-action { display: flex; }
+  .store-actions .store-action { width: 2.75rem; justify-content: center; padding: 0; }
+  .mobile-cart-count { position: absolute; top: 0; right: 0; display: grid; place-items: center; min-width: 1.125rem; height: 1.125rem; padding-inline: .2rem; border-radius: 999px; font-size: .6875rem; font-weight: 700; line-height: 1; color: #111; background: #fab943; }
+  .store-search { grid-area: search; width: auto; margin: .5rem 0; }
 }
 
 @media (max-width: 760px) {

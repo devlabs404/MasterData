@@ -267,11 +267,14 @@ it('shows the product list on its own page and leaves it off the home page', () 
   expect(list).not.toContain('ดูสินค้าทั้งหมด');
 });
 
-it('renders the home page with the announcement and no way to a list of every product', () => {
+it('renders the home page without the announcement and with no way to a list of every product', () => {
   const page = renderToStaticMarkup(<App account={account} cart={cart} />);
-  expect(page).toContain('store-announcement');
-  // The message bar heads the header; the sample-data badge shows only in demo mode.
-  expect(page).toMatch(/class="store-utility"><p class="store-announcement">/);
+  expect(page).not.toContain('store-announcement');
+  expect(page).toContain('store-header-logo');
+  const drawerId = page.match(/<dialog id="([^"]+)" class="category-drawer"/)?.[1];
+  expect(drawerId).toBeTruthy();
+  expect(page).toContain(`class="store-action mobile-account-action" aria-label="ลูกค้า" aria-haspopup="dialog" aria-controls="${drawerId}"`);
+  expect(page).toContain('language-switch-button');
   expect(page).not.toContain('store-demo-badge');
   expect(page).toContain('ออกจากระบบ');
   expect(page).toContain('aria-label="ตะกร้า มีสินค้า 0 ชิ้น"');
@@ -323,7 +326,7 @@ it('offers the product types in a drawer for phones, with the current one marked
     hasPromotions types={['สบู่', 'ว่าง']} typeCounts={counts} />);
   expect(markup).toContain('aria-label="เปิดเมนูประเภทสินค้า"');
   expect(markup).toContain('aria-expanded="false"');
-  for (const value of ['<dialog', 'role="tablist"', 'บัญชีผู้ใช้', 'Promotions', 'ปิดเมนูประเภทสินค้า', '(3)']) expect(markup).toContain(value);
+  for (const value of ['<dialog', 'role="tablist"', 'บัญชีผู้ใช้', 'Promotions', 'ปิดเมนูประเภทสินค้า', '(3)', 'บัญชีของฉัน', 'ที่อยู่จัดส่ง', 'ประวัติการสั่งซื้อ', 'ออกจากระบบ']) expect(markup).toContain(value);
   expect(markup).not.toContain('หน้าแรก');
   expect(markup).not.toContain('ว่าง');
   expect(markup.match(/aria-current="page"/g)).toHaveLength(1);

@@ -13,7 +13,7 @@
 .flat-dialog .swal2-title { font-weight: 800; }
 .flat-dialog .swal2-html-container { text-align: left; margin-inline: 1.5rem; }
 .flat-dialog .swal2-actions { gap: .75rem; }
-.flat-dialog .swal2-actions button:focus-visible { outline: 2px solid var(--action-text); outline-offset: 3px; box-shadow: none; }
+.flat-dialog .swal2-actions button:focus-visible { outline: 2px solid var(--action-focus); outline-offset: 3px; box-shadow: none; }
 .flat-dialog .dialog-button { box-shadow: none !important; }
 .product-image-section .inline-error { margin-top: .75rem; }
 .price-editor .inline-error { margin-top: .75rem; }

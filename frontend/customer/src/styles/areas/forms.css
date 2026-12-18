@@ -1,6 +1,6 @@
 /* Customer sign-in, cart and orders */
 .primary-button, .secondary-button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.75rem; padding: .5rem 1.25rem; border-radius: var(--control-radius); font-weight: 700; text-align: center; }
-.primary-button { background: var(--color-dark); color: #fff; }
+.primary-button { background: var(--color-header-dark); color: #fff; }
 .primary-button:hover:not(:disabled) { opacity: var(--hover-dim); }
 .primary-button:disabled { opacity: .45; }
 .primary-button svg { width: 1.15rem; height: 1.15rem; }

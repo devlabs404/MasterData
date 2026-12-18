@@ -36,13 +36,14 @@ export function CartPreview({ cart, store, navigate }) {
       <strong>{t('cartPreview.emptyTitle')}</strong>
       <p>{t('cartPreview.emptyText')}</p>
     </div>}
-    {items.length > 0 && <>
+    {items.length > 0 &&
       <ul className="cart-preview-lines">
-        {items.map((item) => <CartMiniLine key={item.id} item={item} store={store} />)}
-      </ul>
-      <p className="cart-preview-total"><span>{t('cartPreview.total')}</span><strong>{price(cartTotal(items))}</strong></p>
-    </>}
-    <RouteLink to={cartRoute} navigate={navigate} after={toPage} className="cart-preview-go">{t('cartPreview.toCart')}</RouteLink>
+        {items.map((item) => <CartMiniLine preview key={item.id} item={item} store={store} />)}
+      </ul>}
+    <div className="cart-preview-footer">
+      {items.length > 0 && <p className="cart-preview-total"><span>{t('cartPreview.total')}</span><strong>{price(cartTotal(items))}</strong></p>}
+      <RouteLink to={cartRoute} navigate={navigate} after={toPage} className="cart-preview-go">{t('cartPreview.toCart')}</RouteLink>
+    </div>
   </>;
 }
 
@@ -54,9 +55,9 @@ export function CartDropdown({ cart, store, label, navigate, onOpen, children })
   const buttonRef = useRef(null);
 
   useDismiss(open, setOpen, rootRef, buttonRef);
-  const { pointAt, pointAway, press } = useHoverOpen(open, setOpen, onOpen);
+  const { press } = useHoverOpen(open, setOpen, onOpen);
 
-  return <div ref={rootRef} className={open ? 'cart-dropdown is-open' : 'cart-dropdown'} onPointerEnter={pointAt} onPointerLeave={pointAway}>
+  return <div ref={rootRef} className={open ? 'cart-dropdown is-open' : 'cart-dropdown'}>
     <button ref={buttonRef} type="button" className="store-action store-action-cart" aria-label={label}
       aria-expanded={open} aria-controls="cart-dropdown-panel"
       onClick={press}>

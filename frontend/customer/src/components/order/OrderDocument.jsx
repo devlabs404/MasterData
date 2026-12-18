@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import logoUrl from '../../../../shared/assets/sidebar-logo.jpg';
+import logoUrl from '../../../../shared/assets/logo-sropron-light.png';
 import { display, number, price } from '../../../../shared/utils/format.js';
 import { amountWords, orderDate } from '../../utils/order-format.js';
 
@@ -8,12 +8,12 @@ const documentAmount = (value) => price(value).replace('฿', '');
 
 // The formal document shared by the on-screen preview and the print layout.
 export function OrderDocument({ order, buyer }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const documentRef = useRef(null);
   const fillerRef = useRef(null);
   const footerRef = useRef(null);
   const { company, delivery } = order;
-  const companyAddress = company?.address?.replace(/[ \t]+(?=(?:ตำบล|แขวง))/, '\n');
+  const companyAddress = company?.address?.replace(/[ \t]+(?=ตำบล|แขวง|จังหวัด)/g, '\n');
   const buyerName = buyer?.businessName || delivery?.name;
   const taxLine = buyer?.tax && `${t('orderDocument.tax', { id: buyer.tax })}${buyer.branch ? t('orderDocument.branch', { branch: buyer.branch }) : ''}`;
   const address = [delivery?.address, delivery?.zip].filter(Boolean).join(' ');
@@ -49,7 +49,7 @@ export function OrderDocument({ order, buyer }) {
   return <article ref={documentRef} className="order-document">
     <header className="doc-head">
       <div className="doc-seller">
-        <img src={logoUrl} alt="" />
+        <img src={logoUrl} alt="SPTC" width="800" height="218" />
         {company && <div>
           {company.name && <strong>{company.name}</strong>}
           {companyAddress && <p className="doc-seller-address">{t('orderDocument.companyAddress', { address: companyAddress })}</p>}
@@ -57,7 +57,10 @@ export function OrderDocument({ order, buyer }) {
           {company.phone && <p>{t('orderDocument.phone', { tel: company.phone })}</p>}
         </div>}
       </div>
-      <h2 className="doc-title">{t('orderDocument.title')}</h2>
+      <h2 className="doc-title">
+        {t('orderDocument.title')}
+        {i18n.resolvedLanguage === 'th' && <small lang="en">{t('orderDocument.title', { lng: 'en' })}</small>}
+      </h2>
     </header>
 
     <div className="doc-details">

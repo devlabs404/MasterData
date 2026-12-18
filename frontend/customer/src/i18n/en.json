@@ -10,7 +10,7 @@
     "language": "Language"
   },
   "header": {
-    "announcement": "See the latest promotions and prices from SPTC.",
+    "yourCart": "YOUR CART",
     "searchPlaceholder": "Search here",
     "searchLabel": "Search by product name or code",
     "clearSearch": "Clear search",
@@ -18,7 +18,7 @@
     "cart": "Cart",
     "cartLabel_one": "Cart, 1 item",
     "cartLabel_other": "Cart, {{count}} items",
-    "account": "Account"
+    "account": "Customer"
   },
   "accountMenu": {
     "orders": "Order history",
@@ -29,6 +29,8 @@
     "signOut": "Sign out"
   },
   "cartPreview": {
+    "details": "View details",
+    "subtotal": "Subtotal {{total}}",
     "title": "Your cart",
     "count_one": "{{count}} item",
     "count_other": "{{count}} items",
