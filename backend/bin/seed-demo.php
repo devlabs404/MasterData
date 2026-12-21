@@ -19,6 +19,11 @@ if ($schema === false) {
 }
 $db = Database::connect($config);
 $db->exec($schema);
+$orderColumnsQuery = $db->query('PRAGMA table_info(Fnt_Header_online)');
+if ($orderColumnsQuery === false) throw new RuntimeException('Unable to inspect demo orders');
+if (!in_array('Fn_Doc_No_local', $orderColumnsQuery->fetchAll(PDO::FETCH_COLUMN, 1), true)) {
+    $db->exec('ALTER TABLE Fnt_Header_online ADD COLUMN Fn_Doc_No_local TEXT');
+}
 $columnQuery = $db->query('PRAGMA table_info(products)');
 if ($columnQuery === false) throw new RuntimeException('Unable to inspect demo products');
 $columns = $columnQuery->fetchAll(PDO::FETCH_COLUMN, 1);
