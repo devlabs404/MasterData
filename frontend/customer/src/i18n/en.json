@@ -311,7 +311,13 @@
     "cancelled": "This order has been cancelled",
     "placed": "Order placed",
     "working": "In progress",
-    "done": "Receipt issued"
+    "done": "Receipt issued",
+    "deliveryStatus": "Delivery status:",
+    "unavailable": "Tracking information is not available yet",
+    "waiting": "Awaiting processing",
+    "shipping": "Out for delivery",
+    "delivered": "Delivered",
+    "failed": "Delivery unsuccessful"
   },
   "orderStatus": {
     "receipt": "Receipt issued",
@@ -382,8 +388,11 @@
   "ordersPage": {
     "tabs": "Order status",
     "tabAll": "All",
+    "tabWaiting": "Awaiting processing",
     "tabDoing": "In progress",
-    "tabDone": "Receipt issued",
+    "tabShipping": "Out for delivery",
+    "tabDone": "Delivered",
+    "tabFailed": "Delivery unsuccessful",
     "tabCancelled": "Cancelled",
     "noInTab": "No orders in this status",
     "count_one": "{{count}} order",

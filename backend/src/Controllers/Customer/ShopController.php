@@ -189,7 +189,7 @@ final readonly class ShopController
         if ($order['status'] === '4') {
             Api::fail(404, 'order_link_unavailable');
         }
-        unset($order['status'], $order['statusName']);
+        unset($order['status'], $order['statusName'], $order['fulfillment']);
         $order['company'] = CompanyInfo::read($this->config);
         $details = (new CustomerAccountRepository($database, $this->config->demo()))->details($owner);
         $buyer = $details === null ? null : array_intersect_key($details, array_flip(['businessName', 'tax', 'branch']));

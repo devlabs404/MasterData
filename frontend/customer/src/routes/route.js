@@ -60,7 +60,7 @@ export function orderLinkHref({ id, user, code }, apiBase) {
 }
 
 // The tabs of the order list other than the first, which is the list with no status. The list's tab is in the address so that a refresh keeps it.
-export const orderStatuses = ['doing', 'done', 'cancelled'];
+export const orderStatuses = ['waiting', 'doing', 'shipping', 'done', 'failed', 'cancelled'];
 const accountPaths = { cart: 'cart', checkout: 'checkout', account: 'customer/account', address: 'customer/account/address', orders: 'orders/history' };
 // These words after `orders/` are pages, so they are never order numbers.
 const orderWords = ['history', 'view'];

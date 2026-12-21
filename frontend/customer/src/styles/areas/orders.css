@@ -29,8 +29,9 @@
 .detail-note p { white-space: pre-wrap; color: #374151; line-height: 1.6; }
 /* Tabs by status, styled like the tab under a product: side by side at the left, a thin line under all of
    them, and under the open one its words and a short line running from teal to green. */
-.order-tabs { position: relative; display: flex; gap: 2.5rem; margin-bottom: 1.25rem; border-bottom: 1px solid #d1d5db; }
-.order-tabs button { flex: none; min-height: 3.25rem; padding: .5rem 0 .75rem; font-size: var(--text-lg); font-weight: 600; color: #4b5563; transition: color 250ms ease; }
+.order-tabs { position: relative; display: flex; gap: 2.5rem; margin-bottom: 1.25rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; border-bottom: 1px solid #d1d5db; }
+.order-tabs::-webkit-scrollbar { display: none; }
+.order-tabs button { flex: none; min-height: 3.25rem; padding: .5rem 0 .75rem; white-space: nowrap; font-size: var(--text-lg); font-weight: 600; color: #4b5563; transition: color 250ms ease; }
 .order-tabs button:hover { color: var(--color-ink); }
 .order-tabs button[aria-selected='true'] { font-weight: 700; color: var(--color-action); }
 /* One line under the open tab. It slides from tab to tab, and is put in place without sliding the first time. */
@@ -72,7 +73,7 @@
 .order-done-place strong { display: block; }
 /* The way of the order in three steps: a dot for each, joined by a line. Done is filled in the colour of the page, the one the shop is at is ringed, and those to come are empty. */
 .order-progress { display: flex; flex-wrap: wrap; gap: 1.25rem 0; margin: 0; padding: 1.5rem; border: 1px solid var(--color-hairline); border-radius: var(--ui-radius); background: #fff; box-shadow: 0 3px 12px rgb(18 17 17 / .08); list-style: none; }
-.order-progress-step { position: relative; display: flex; flex: 1 1 12rem; align-items: center; gap: .75rem; min-width: 0; }
+.order-progress-step { position: relative; display: flex; flex: 1 1 0; align-items: center; gap: .5rem; min-width: 0; }
 .order-progress-step:last-child { flex: 0 1 auto; }
 .order-progress-step:not(:last-child)::after { content: ''; flex: 1; min-width: 1rem; height: 2px; margin-inline: .75rem; background: var(--color-hairline); }
 .order-progress-step[data-state='done']:not(:last-child)::after { background: #0f766e; }
@@ -92,6 +93,7 @@
   .order-progress-step:not(:last-child)::after { position: absolute; left: calc(1.75rem - 1px); top: 3.75rem; bottom: .25rem; flex: none; width: 2px; height: auto; min-width: 0; margin: 0; }
 }
 .order-progress-cancelled { margin: 0; padding: .875rem 1.25rem; border-radius: var(--ui-radius); background: #fff0ee; font-weight: 700; color: #9b241b; }
+.order-progress-step[data-state='failed'] strong { color: #9b241b; }
 .order-done-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; color: #374151; }
 .order-done-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .75rem; }
 /* On a phone the buttons stand in one column, each as wide as the page, the main one first. */

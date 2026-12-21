@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { display, price } from '../../../../shared/utils/format.js';
 import { historyOrderRoute } from '../../routes/route.js';
 import { RouteLink } from '../common/RouteLink.jsx';
-import { orderDay, statusName } from '../../utils/order-format.js';
+import { deliveryStatusName, orderDay } from '../../utils/order-format.js';
 
 const toPage = { type: 'top', focus: 'heading' };
 
@@ -29,7 +29,7 @@ export function OrderList({ orders, navigate }) {
           <td data-label={t('orderList.date')}>{orderDay(order.date)}</td>
           <td data-label={t('orderList.shipTo')}>{display(order.shipTo)}</td>
           <td data-label={t('orderList.total')}>{price(order.total)}</td>
-          <td data-label={t('orderList.status')}><span className="order-status" data-status={order.status}>{statusName(order)}</span></td>
+          <td data-label={t('orderList.status')}><span className="order-status" data-status={order.status === '4' ? '4' : order.fulfillment?.tracking?.status === '3' ? '3' : ''}>{deliveryStatusName(order)}</span></td>
           <td data-label={t('orderList.action')}>
             <RouteLink to={historyOrderRoute(order.id)} navigate={navigate} after={toPage} className="order-table-link">{t('orderList.view')}</RouteLink>
           </td>

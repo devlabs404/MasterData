@@ -150,7 +150,7 @@ final readonly class OrderRepository
         ]);
     }
 
-    /** @return list<OrderSummary> */
+    /** @return list<array{id: string, date: string, status: string, statusName: string, total: string, itemCount: int, firstItem: string, shipTo: string, fulfillment: array{tracking: array{status: string, name: string}}}> */
     public function history(string $customerId): array
     {
         $prefix = $this->demo ? '' : 'dbo.';
@@ -159,7 +159,7 @@ final readonly class OrderRepository
         $own = "FROM {$prefix}Fnt_Detail_online d WHERE d.Fn_Doc_No = h.Fn_Doc_No AND d.Customer_Id = h.Customer_Id AND d.Branch_Id = h.Branch_Id";
         $ship = "FROM {$prefix}Customer_online c WHERE c.Fn_Doc_No = h.Fn_Doc_No AND c.Customer_Id = h.Customer_Id";
         $query = $this->database->prepare("SELECT {$top}h.Fn_Doc_No AS id, h.Fn_Doc_Date AS date, h.Doc_Sts AS status,
-                h.Doc_Sts_Name AS status_name, h.Fn_Total AS total,
+                h.Doc_Sts_Name AS status_name, h.Fn_Total AS total, h.Fn_Doc_No_local AS local_document,
                 (SELECT COUNT(*) {$own}) AS item_count, (SELECT MIN(d.Trade_Name) {$own}) AS first_item,
                 (SELECT MIN(c.Customer_Name) {$ship}) AS ship_name
             FROM {$prefix}Fnt_Header_online h
@@ -167,13 +167,23 @@ final readonly class OrderRepository
             ORDER BY h.Fn_Doc_Date DESC, h.Fn_Doc_No DESC{$tail}");
         $query->execute([$this->branch, $customerId, CartRepository::CART_DOCUMENT]);
 
-        return array_values(array_map(self::summary(...), $query->fetchAll(PDO::FETCH_ASSOC)));
+        $rows = $query->fetchAll(PDO::FETCH_ASSOC);
+        $documents = [];
+        foreach ($rows as $row) {
+            $document = trim((string) $row['local_document']);
+            if ($document !== '') $documents[$document] = true;
+        }
+        $tracking = $this->trackingForDocuments(array_keys($documents));
+        return array_values(array_map(static function (array $row) use ($tracking): array {
+            $document = trim((string) $row['local_document']);
+            return self::summary($row) + ['fulfillment' => ['tracking' => $tracking[$document] ?? ['status' => '1', 'name' => '']]];
+        }, $rows));
     }
 
     /**
      * One order of this customer, or null. Another customer's number reads as not found.
      *
-     * @return array{id: string, date: string, status: string, statusName: string, total: string, remark: string, items: list<array{id: string, name: string, qty: float, unit: string, price: string, total: string}>, delivery: array<string, string>|null}|null
+     * @return array{id: string, date: string, status: string, statusName: string, total: string, fulfillment: array{tracking: array{status: string, name: string}}, remark: string, items: list<array{id: string, name: string, qty: float, unit: string, price: string, total: string}>, delivery: array<string, string>|null}|null
      */
     public function find(string $customerId, string $number): ?array
     {
@@ -182,7 +192,7 @@ final readonly class OrderRepository
         }
         $prefix = $this->demo ? '' : 'dbo.';
         $query = $this->database->prepare("SELECT Fn_Doc_No AS id, Fn_Doc_Date AS date, Doc_Sts AS status, Doc_Sts_Name AS status_name,
-                Fn_Total AS total, Fn_Remark AS remark
+                Fn_Total AS total, Fn_Remark AS remark, Fn_Doc_No_local AS local_document
             FROM {$prefix}Fnt_Header_online WHERE Branch_Id = ? AND Customer_Id = ? AND Fn_Doc_No = ?");
         $query->execute([$this->branch, $customerId, $number]);
         $header = $query->fetch(PDO::FETCH_ASSOC);
@@ -211,12 +221,37 @@ final readonly class OrderRepository
         $address = $delivery->fetch(PDO::FETCH_ASSOC);
         $summary = self::summary($header);
         unset($summary['itemCount'], $summary['firstItem'], $summary['shipTo']);
+        $localDocument = trim((string) $header['local_document']);
+        $tracking = $this->trackingForDocuments($localDocument === '' ? [] : [$localDocument]);
 
         return $summary + [
+            'fulfillment' => ['tracking' => $tracking[$localDocument] ?? ['status' => '1', 'name' => '']],
             'remark' => trim((string) $header['remark']),
             'items' => $items,
             'delivery' => is_array($address) ? array_map(static fn (mixed $value): string => trim((string) $value), $address) : null,
         ];
+    }
+
+    /** @param list<string> $documents
+     * @return array<string, array{status: string, name: string}>
+     */
+    private function trackingForDocuments(array $documents): array
+    {
+        if ($documents === []) return [];
+        $prefix = $this->demo ? '' : 'dbo.';
+        $collate = $this->demo ? '' : ' COLLATE DATABASE_DEFAULT';
+        $placeholders = implode(',', array_fill(0, count($documents), '?'));
+        $track = $this->database->prepare("SELECT document, status, name FROM (
+            SELECT Fn_Doc_No AS document, Fn_Ref_No_track_STS AS status, Fn_Ref_No_track_STS_NAME AS name,
+                ROW_NUMBER() OVER (PARTITION BY Fn_Doc_No ORDER BY PB_NOW DESC) AS row_number_value
+            FROM {$prefix}Fnt_Header_track WHERE Branch_Id{$collate} = ? AND Fn_Doc_No{$collate} IN ({$placeholders})
+        ) ranked WHERE row_number_value = 1");
+        $track->execute([$this->branch, ...$documents]);
+        $result = [];
+        foreach ($track->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $result[trim((string) $row['document'])] = ['status' => trim((string) $row['status']), 'name' => trim((string) $row['name'])];
+        }
+        return $result;
     }
 
     /**

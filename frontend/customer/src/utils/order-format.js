@@ -24,12 +24,21 @@ export function statusName(order) {
   return order.statusName;
 }
 
-// The tabs of the order list. An order falls in at most one, following the names the server gives
-// (OrderStatus::label); a status with a name of its own shows under "all" only.
+export function deliveryStatusName(order) {
+  if (order.status === '4') return t('orderStatus.cancelled');
+  const tracking = order.fulfillment?.tracking;
+  const key = { '1': 'waiting', '5': 'working', '2': 'shipping', '3': 'delivered', '4': 'failed' }[tracking?.status];
+  return key ? t(`orderProgress.${key}`) : tracking?.name || t(tracking ? 'orderProgress.unavailable' : 'orderProgress.waiting');
+}
+
+// Each known delivery status has its own tab. Cancellation takes precedence.
 export const orderTabs = [
   { key: 'all', label: 'ordersPage.tabAll' },
+  { key: 'waiting', label: 'ordersPage.tabWaiting' },
   { key: 'doing', label: 'ordersPage.tabDoing' },
+  { key: 'shipping', label: 'ordersPage.tabShipping' },
   { key: 'done', label: 'ordersPage.tabDone' },
+  { key: 'failed', label: 'ordersPage.tabFailed' },
   { key: 'cancelled', label: 'ordersPage.tabCancelled' },
 ];
 
@@ -40,7 +49,12 @@ export function orderGroup({ status }) {
   return null;
 }
 
-export const inTab = (order, key) => key === 'all' || orderGroup(order) === key;
+export function inTab(order, key) {
+  if (key === 'all') return true;
+  if (order.status === '4') return key === 'cancelled';
+  const status = order.fulfillment?.tracking?.status ?? '1';
+  return ({ '1': 'waiting', '5': 'doing', '2': 'shipping', '3': 'done', '4': 'failed' })[status] === key;
+}
 
 // The price of a line: its unit price times the quantity, in whole satang.
 export const lineTotal = (item) => Math.round(Number(item.price) * 100 * Number(item.qty)) / 100;

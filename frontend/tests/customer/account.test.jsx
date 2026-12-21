@@ -385,12 +385,16 @@ it('has a sign-in form and clear messages', () => {
 });
 
 it('lists orders and shows one order', () => {
-  const order = { id: 'ORD69000001', date: '2026-11-28T10:30:00', status: '1', statusName: 'กำลังดำเนินการ', total: '346.75', itemCount: 2, firstItem: 'ค้อน', shipTo: 'ผู้รับ' };
+  const order = { id: 'ORD69000001', date: '2026-11-28T10:30:00', status: '1', statusName: 'กำลังดำเนินการ', fulfillment: { tracking: { status: '5', name: '' } }, total: '346.75', itemCount: 2, firstItem: 'ค้อน', shipTo: 'ผู้รับ' };
   const list = renderToStaticMarkup(<OrderList orders={[order]} navigate={() => {}} />);
   // One row: the number, the day, who it goes to, the total, the status and the way to the order.
   for (const value of ['รายการสั่งซื้อ #', 'ORD69000001', '28/11/2026', 'ผู้รับ', '฿346.75', 'กำลังดำเนินการ', 'ดูรายการสั่งซื้อ']) expect(list).toContain(value);
   // The way in goes to the order opened from the list, not to the page after placing it.
   expect(list).toContain('href="/orders/view/ORD69000001/"');
+  for (const [status, label] of [['1', 'รอดำเนินการ'], ['5', 'กำลังดำเนินการ'], ['2', 'กำลังจัดส่ง'], ['3', 'ส่งสำเร็จ'], ['4', 'ส่งไม่สำเร็จ']]) {
+    expect(renderToStaticMarkup(<OrderList orders={[{ ...order, fulfillment: { tracking: { status, name: '' } } }]} />)).toContain(label);
+  }
+  expect(renderToStaticMarkup(<OrderList orders={[{ ...order, status: '4' }]} />)).toContain('ยกเลิก');
 
   const detail = renderToStaticMarkup(<OrderDone order={{
     ...order,
@@ -441,7 +445,14 @@ it('sorts orders into the tabs by the names the server gives them', () => {
   // A status with a name of its own shows under "all" only.
   expect(group('9')).toBeNull();
   expect(inTab({ status: '9' }, 'all')).toBe(true);
-  expect(inTab({ status: '9' }, 'doing')).toBe(false);
+  expect(inTab({ status: '9' }, 'waiting')).toBe(true);
+  expect(inTab({ status: '4', fulfillment: { tracking: { status: '3' } } }, 'cancelled')).toBe(true);
+  expect(inTab({ status: '0', fulfillment: { tracking: { status: '3' } } }, 'done')).toBe(true);
+  for (const [status, key] of [['1', 'waiting'], ['5', 'doing'], ['2', 'shipping'], ['3', 'done'], ['4', 'failed']]) {
+    const order = { status: '0', fulfillment: { tracking: { status } } };
+    expect(inTab(order, key)).toBe(true);
+    expect(['waiting', 'doing', 'shipping', 'done', 'failed', 'cancelled'].filter((tab) => inTab(order, tab))).toEqual([key]);
+  }
 });
 
 it('shows the page after placing an order on its own, and the same order later without the notice', () => {
@@ -464,20 +475,26 @@ it('opens an order as a table of its lines with where it goes', () => {
     'สรุปคำสั่งซื้อ', 'จัดส่งถึง', 'ผู้รับ', 'ที่อยู่จัดส่ง 10000', '0000000009', 'หมายเหตุ', 'ดูใบสั่งซื้อ', 'href="/orders/purchase-order-viewer/ORD69000001/"']) expect(page).toContain(value);
   // What the order does not record is not shown.
   for (const value of ['สั่งซื้อใหม่', 'จัดส่งสินค้าและการจัดการ', 'เรียกเก็บเงิน', 'ชำระ']) expect(page).not.toContain(value);
-  // Three steps: placed, in progress, then done.
-  expect(page.match(/class="order-progress-step"/g)).toHaveLength(3);
+  expect(page.match(/class="order-progress-step"/g)).toHaveLength(5);
+  expect(page).toContain('รอดำเนินการ');
+  for (const [status, label] of [['1', 'รอดำเนินการ'], ['5', 'กำลังดำเนินการ'], ['2', 'กำลังจัดส่ง'], ['3', 'ส่งสำเร็จ'], ['4', 'ส่งไม่สำเร็จ']]) {
+    const tracked = renderToStaticMarkup(<OrderView order={{ ...order, fulfillment: { onlineStatus: '1', tracking: { status, name: '' } } }} />);
+    expect(tracked).toContain(label);
+    expect(tracked).toMatch(new RegExp(`data-state="${status === '3' ? 'done' : status === '4' ? 'failed' : 'current'}"[^>]*>[^]*?<strong>${label}</strong>`));
+    if (status === '4') expect(tracked).toContain('data-state="failed"');
+  }
 
   // A cancelled order has no purchase order to open.
   expect(renderToStaticMarkup(<OrderView order={{ ...order, status: '4', statusName: 'ยกเลิก' }} />)).not.toContain('ดูใบสั่งซื้อ');
   expect(page).toContain('ดูใบสั่งซื้อ');
 
-  // Production status '2' ("ส่งเตรียมใบเสร็จ") displays its translated label on the active step.
+  // The delivery bar does not infer tracking from the order or receipt status.
   const preparing = renderToStaticMarkup(<OrderView order={{ ...order, status: '2', statusName: 'ส่งเตรียมใบเสร็จ' }} />);
-  expect(preparing).toContain('<strong>ส่งเตรียมใบเสร็จ</strong>');
+  expect(preparing).toContain('<strong>รอดำเนินการ</strong>');
 
-  // Custom status codes written by the external program display their own name on the active step.
-  const custom = renderToStaticMarkup(<OrderView order={{ ...order, status: '9', statusName: 'กำลังจัดส่ง' }} />);
-  expect(custom).toContain('<strong>กำลังจัดส่ง</strong>');
+  // An unknown tracking code retains the name supplied by the source.
+  const custom = renderToStaticMarkup(<OrderView order={{ ...order, fulfillment: { tracking: { status: '9', name: 'ตรวจสอบการจัดส่ง' } } }} />);
+  expect(custom).toContain('<strong>ตรวจสอบการจัดส่ง</strong>');
 });
 
 it('writes the order as a formal document with the seller, the parties, the lines and the total in words', () => {
