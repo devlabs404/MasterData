@@ -28,7 +28,7 @@ export function deliveryStatusName(order) {
   if (order.status === '4') return t('orderStatus.cancelled');
   const tracking = order.fulfillment?.tracking;
   const key = { '1': 'waiting', '5': 'working', '2': 'shipping', '3': 'delivered', '4': 'failed' }[tracking?.status];
-  return key ? t(`orderProgress.${key}`) : tracking?.name || t('orderProgress.waiting');
+  return key ? t(`orderProgress.${key}`) : tracking?.name || t(tracking ? 'orderProgress.unavailable' : 'orderProgress.waiting');
 }
 
 // Each known delivery status has its own tab. Cancellation takes precedence.

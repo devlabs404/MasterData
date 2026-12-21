@@ -249,9 +249,9 @@ it('reads the latest tracking status for the authenticated order only', function
     $cart->replace('C-1', ['1' => 1]);
     $number = $orders->place('C-1', [1 => ['qty' => 1, 'price' => '120.50']], testDelivery())['id'];
     expect($orders->find('C-1', $number)['fulfillment'])->toBe(['tracking' => ['status' => '1', 'name' => '']]);
-    $header = $db->prepare("UPDATE Fnt_Header_online SET Fn_Doc_No_local = ? WHERE Fn_Doc_No = ?");
-    $header->execute(['  SALE-1  ', $number]);
-    expect($orders->find('C-1', $number)['fulfillment'])->toBe(['tracking' => ['status' => '5', 'name' => '']]);
+    $header = $db->prepare("INSERT INTO Fnt_Header (Branch_Id, Fn_Doc_No, Fn_Doc_No_Online) VALUES (?, ?, ?)");
+    $header->execute(['001', 'SALE-1', $number]);
+    expect($orders->find('C-1', $number)['fulfillment'])->toBe(['tracking' => ['status' => '1', 'name' => '']]);
     $db->exec("INSERT INTO Fnt_Header_track (Branch_Id, Fn_Doc_No, Fn_Ref_No_track_STS, Fn_Ref_No_track_STS_NAME, PB_NOW) VALUES
         ('001', 'SALE-1', '1', 'รอดำเนินการ', '2026-01-01 09:00:00'),
         ('001', 'SALE-1', '3', 'ส่งสำเร็จ', '2026-01-02 09:00:00'),
@@ -259,7 +259,10 @@ it('reads the latest tracking status for the authenticated order only', function
     expect($orders->find('C-1', $number)['fulfillment'])->toBe(['tracking' => ['status' => '3', 'name' => 'ส่งสำเร็จ']])
         ->and($orders->history('C-1')[0]['fulfillment'])->toBe(['tracking' => ['status' => '3', 'name' => 'ส่งสำเร็จ']])
         ->and($orders->find('C-2', $number))->toBeNull();
-    $header->execute(['   ', $number]);
+    $db->exec("DELETE FROM Customer_online WHERE Customer_Id = 'C-1'");
+    expect($orders->find('C-1', $number)['fulfillment'])->toBe(['tracking' => ['status' => '1', 'name' => '']])
+        ->and($orders->history('C-1')[0]['fulfillment'])->toBe(['tracking' => ['status' => '1', 'name' => '']]);
+    $db->exec("DELETE FROM Fnt_Header");
     expect($orders->find('C-1', $number)['fulfillment'])->toBe(['tracking' => ['status' => '1', 'name' => '']]);
     expect($orders->history('C-1')[0]['fulfillment'])->toBe(['tracking' => ['status' => '1', 'name' => '']]);
 });
