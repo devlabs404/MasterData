@@ -98,12 +98,6 @@ CREATE TABLE IF NOT EXISTS Customer (
 );
 
 -- Cart and online orders. A cart is detail lines numbered ORDautorun with no header.
-CREATE TABLE IF NOT EXISTS Fnt_Header (
-    Branch_Id TEXT NOT NULL,
-    Fn_Doc_No TEXT NOT NULL,
-    Fn_Doc_No_Online TEXT
-);
-
 CREATE TABLE IF NOT EXISTS Fnt_Header_track (
     Branch_Id TEXT,
     Fn_Doc_No TEXT,

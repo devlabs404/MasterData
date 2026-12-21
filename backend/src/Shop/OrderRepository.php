@@ -159,8 +159,7 @@ final readonly class OrderRepository
         $own = "FROM {$prefix}Fnt_Detail_online d WHERE d.Fn_Doc_No = h.Fn_Doc_No AND d.Customer_Id = h.Customer_Id AND d.Branch_Id = h.Branch_Id";
         $ship = "FROM {$prefix}Customer_online c WHERE c.Fn_Doc_No = h.Fn_Doc_No AND c.Customer_Id = h.Customer_Id";
         $query = $this->database->prepare("SELECT {$top}h.Fn_Doc_No AS id, h.Fn_Doc_Date AS date, h.Doc_Sts AS status,
-                h.Doc_Sts_Name AS status_name, h.Fn_Total AS total,
-                CASE WHEN EXISTS (SELECT 1 FROM {$prefix}Customer_online c WHERE c.Fn_Doc_No = h.Fn_Doc_No AND c.Customer_Id = h.Customer_Id) THEN 1 ELSE 0 END AS has_delivery,
+                h.Doc_Sts_Name AS status_name, h.Fn_Total AS total, h.Fn_Doc_No_local AS local_document,
                 (SELECT COUNT(*) {$own}) AS item_count, (SELECT MIN(d.Trade_Name) {$own}) AS first_item,
                 (SELECT MIN(c.Customer_Name) {$ship}) AS ship_name
             FROM {$prefix}Fnt_Header_online h
@@ -169,10 +168,15 @@ final readonly class OrderRepository
         $query->execute([$this->branch, $customerId, CartRepository::CART_DOCUMENT]);
 
         $rows = $query->fetchAll(PDO::FETCH_ASSOC);
-        $linkedRows = array_filter($rows, static fn (array $row): bool => (int) $row['has_delivery'] === 1);
-        $fulfillments = $this->fulfillmentsForOrders(array_values(array_map(static fn (array $row): string => trim((string) $row['id']), $linkedRows)));
-        return array_values(array_map(static function (array $row) use ($fulfillments): array {
-            return self::summary($row) + ['fulfillment' => $fulfillments[trim((string) $row['id'])] ?? ['tracking' => ['status' => '1', 'name' => '']]];
+        $documents = [];
+        foreach ($rows as $row) {
+            $document = trim((string) $row['local_document']);
+            if ($document !== '') $documents[$document] = true;
+        }
+        $tracking = $this->trackingForDocuments(array_keys($documents));
+        return array_values(array_map(static function (array $row) use ($tracking): array {
+            $document = trim((string) $row['local_document']);
+            return self::summary($row) + ['fulfillment' => ['tracking' => $tracking[$document] ?? ['status' => '1', 'name' => '']]];
         }, $rows));
     }
 
@@ -188,7 +192,7 @@ final readonly class OrderRepository
         }
         $prefix = $this->demo ? '' : 'dbo.';
         $query = $this->database->prepare("SELECT Fn_Doc_No AS id, Fn_Doc_Date AS date, Doc_Sts AS status, Doc_Sts_Name AS status_name,
-                Fn_Total AS total, Fn_Remark AS remark
+                Fn_Total AS total, Fn_Remark AS remark, Fn_Doc_No_local AS local_document
             FROM {$prefix}Fnt_Header_online WHERE Branch_Id = ? AND Customer_Id = ? AND Fn_Doc_No = ?");
         $query->execute([$this->branch, $customerId, $number]);
         $header = $query->fetch(PDO::FETCH_ASSOC);
@@ -217,44 +221,15 @@ final readonly class OrderRepository
         $address = $delivery->fetch(PDO::FETCH_ASSOC);
         $summary = self::summary($header);
         unset($summary['itemCount'], $summary['firstItem'], $summary['shipTo']);
+        $localDocument = trim((string) $header['local_document']);
+        $tracking = $this->trackingForDocuments($localDocument === '' ? [] : [$localDocument]);
 
         return $summary + [
-            'fulfillment' => is_array($address) ? $this->fulfillmentsForOrders([$number])[$number] : ['tracking' => ['status' => '1', 'name' => '']],
+            'fulfillment' => ['tracking' => $tracking[$localDocument] ?? ['status' => '1', 'name' => '']],
             'remark' => trim((string) $header['remark']),
             'items' => $items,
             'delivery' => is_array($address) ? array_map(static fn (mixed $value): string => trim((string) $value), $address) : null,
         ];
-    }
-
-    /** @param list<string> $numbers
-     * @return array<string, array{tracking: array{status: string, name: string}}>
-     */
-    private function fulfillmentsForOrders(array $numbers): array
-    {
-        if ($numbers === []) return [];
-        $prefix = $this->demo ? '' : 'dbo.';
-        $collate = $this->demo ? '' : ' COLLATE DATABASE_DEFAULT';
-        $placeholders = implode(',', array_fill(0, count($numbers), '?'));
-        $query = $this->database->prepare("SELECT Fn_Doc_No_Online AS order_number, Fn_Doc_No AS document
-            FROM {$prefix}Fnt_Header WHERE Branch_Id{$collate} = ? AND Fn_Doc_No_Online{$collate} IN ({$placeholders})");
-        $query->execute([$this->branch, ...$numbers]);
-        $matches = [];
-        foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
-            $order = trim((string) $row['order_number']);
-            $document = trim((string) $row['document']);
-            if ($document !== '') $matches[$order][] = $document;
-        }
-        $documents = [];
-        foreach ($matches as $items) if (count($items) === 1) $documents[] = $items[0];
-        $tracking = $this->trackingForDocuments(array_values(array_unique($documents)));
-        $result = [];
-        foreach ($numbers as $number) {
-            $items = $matches[$number] ?? [];
-            $state = count($items) === 1 ? ($tracking[$items[0]] ?? ['status' => '1', 'name' => ''])
-                : ['status' => $items === [] ? '1' : 'unknown', 'name' => ''];
-            $result[$number] = ['tracking' => $state];
-        }
-        return $result;
     }
 
     /** @param list<string> $documents
